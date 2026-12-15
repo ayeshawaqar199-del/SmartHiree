@@ -65,21 +65,11 @@
   <div class="socket-lab-card">
     <div class="socket-lab-copy">
       <span class="eyebrow">Java socket programming lab</span>
-      <h2 id="socket-lab-title">Try a live calculation.</h2>
-      <p>Choose an operation. SmartHire sends it through Django to the Java server over a TCP socket.</p>
-      <small>Start <code>socketprogramminglab/run-server.bat</code> before using the calculator.</small>
+      <h2 id="socket-lab-title">Get an FAQ answer from the server.</h2>
+      <p>Enter a FAQ number in the SmartHire Guide chatbot. Django sends that number to the Java server over a TCP socket.</p>
+      <small>Start <code>socketprogramminglab/run-server.bat</code> to enable Java server answers.</small>
     </div>
-    <form class="socket-math-form" data-endpoint="{% url 'socket_math' %}">
-      {% csrf_token %}
-      <label for="socket-math-number">Test number</label>
-      <input id="socket-math-number" name="number" type="number" step="any" inputmode="decimal" placeholder="Enter a number" required>
-      <div class="socket-math-actions">
-        <button class="button" type="submit" data-operation="square">Square</button>
-        <button class="button outline" type="submit" data-operation="cube">Cube</button>
-        <button class="button outline" type="submit" data-operation="sqrt">Square root</button>
-      </div>
-      <p class="socket-math-result" data-socket-result role="status" aria-live="polite">Your server result will appear here.</p>
-    </form>
+    <div class="socket-faq-summary"><strong>1–4</strong><span>Choose a numbered FAQ in the chatbot. The answer shown there comes from the Java server.</span></div>
   </div>
 </section>
 

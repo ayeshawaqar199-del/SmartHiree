@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{% static 'smarthire/style.css' %}?v=socket-lab-1">
+  <link rel="stylesheet" href="{% static 'smarthire/style.css' %}?v=socket-faq-2">
 </head>
 <body>
   <nav class="nav site-header" aria-label="Main navigation">
@@ -54,7 +54,7 @@
     {% if messages %}
       <div class="messages">
         {% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}
-      </div>
+      </form>
     {% endif %}
     {% block content %}{% endblock %}
   </main>
@@ -72,12 +72,15 @@
         <p class="chat-bubble chat-assistant">Hi! I can help with job search, applications, CVs, skill matches, or hiring. What do you need?</p>
       </div>
       <p class="chat-faq-label">Frequently asked questions</p>
-      <div class="chat-quick-prompts" aria-label="Frequently asked questions">
-        <button type="button" data-chat-prompt="How do I find jobs?">How do I find jobs?</button>
-        <button type="button" data-chat-prompt="How do I apply for a job?">How do I apply?</button>
-        <button type="button" data-chat-prompt="How do I upload my CV?">How do I upload my CV?</button>
-        <button type="button" data-chat-prompt="How does the match score work?">How does match scoring work?</button>
-      </div>
+      <ol class="chat-faq-list">
+        <li>Find jobs</li><li>Apply for a job</li><li>Upload a CV</li><li>Understand the match score</li>
+      </ol>
+      <form class="chat-faq-number-form" data-endpoint="{% url 'socket_faq' %}" autocomplete="off">
+        {% csrf_token %}
+        <label class="visually-hidden" for="chat-faq-number">FAQ number, 1 to 4</label>
+        <input id="chat-faq-number" name="number" type="number" min="1" max="4" step="1" inputmode="numeric" placeholder="Enter FAQ number (1–4)" required>
+        <button type="submit">Get answer</button>
+      </form>
       <form class="chat-form" autocomplete="off">
         {% csrf_token %}
         <label class="visually-hidden" for="guidance-chat-input">Message SmartHire Guide</label>
@@ -92,6 +95,6 @@
   <script src="{% static 'smarthire/name-validation.js' %}?v=1" defer></script>
   <script src="{% static 'smarthire/guidance-chat.js' %}?v=1" defer></script>
   <script src="{% static 'smarthire/home-search.js' %}?v=1" defer></script>
-  <script src="{% static 'smarthire/socket-math.js' %}?v=1" defer></script>
+  <script src="{% static 'smarthire/socket-faq.js' %}?v=1" defer></script>
 </body>
 </html>

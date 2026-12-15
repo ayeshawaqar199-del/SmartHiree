@@ -12,6 +12,7 @@ from django.views.decorators.http import require_POST
 from .forms import ApplicationForm, CandidateProfileForm, CompanyReportForm, ContactMessageForm, JobForm, SignUpForm
 from .matching import ResumeParseError, calculate_match, calculate_match_batch, extract_resume_facts, extract_resume_text, extract_skills, split_skills, suggest_skills
 from .models import Application, CompanyReport, ContactMessage, Job, Notification, Profile
+from .socket_math import calculate_through_java_socket
 
 User = get_user_model()
 
@@ -218,6 +219,30 @@ def guidance_chat(request):
         actions = [{"label": "Search jobs", "url": jobs_url}, {"label": "Contact SmartHire", "url": reverse("contact")}]
 
     return JsonResponse({"reply": reply, "actions": actions, "jobs": jobs})
+
+
+@require_POST
+def socket_math(request):
+    """Forward a browser calculation to the Java TCP socket lab server."""
+    try:
+        payload = json.loads(request.body or b"{}")
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        return JsonResponse({"error": "Send a valid calculation request."}, status=400)
+    if not isinstance(payload, dict):
+        return JsonResponse({"error": "Send a valid calculation request."}, status=400)
+
+    operation = str(payload.get("operation", ""))
+    raw_number = payload.get("number")
+    if isinstance(raw_number, bool) or not isinstance(raw_number, (int, float, str)):
+        return JsonResponse({"error": "Enter a valid number."}, status=400)
+
+    try:
+        result = calculate_through_java_socket(operation, raw_number)
+    except ValueError as error:
+        return JsonResponse({"error": str(error)}, status=400)
+    except (OSError, TimeoutError):
+        return JsonResponse({"error": "The Java socket server is offline. Start it with socketprogramminglab/run-server.bat and try again."}, status=503)
+    return JsonResponse({"result": result})
 
 
 @login_required

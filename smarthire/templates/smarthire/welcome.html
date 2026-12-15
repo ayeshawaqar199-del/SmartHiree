@@ -61,6 +61,28 @@
   </div>
 </section>
 
+<section class="socket-lab-section" aria-labelledby="socket-lab-title">
+  <div class="socket-lab-card">
+    <div class="socket-lab-copy">
+      <span class="eyebrow">Java socket programming lab</span>
+      <h2 id="socket-lab-title">Try a live calculation.</h2>
+      <p>Choose an operation. SmartHire sends it through Django to the Java server over a TCP socket.</p>
+      <small>Start <code>socketprogramminglab/run-server.bat</code> before using the calculator.</small>
+    </div>
+    <form class="socket-math-form" data-endpoint="{% url 'socket_math' %}">
+      {% csrf_token %}
+      <label for="socket-math-number">Test number</label>
+      <input id="socket-math-number" name="number" type="number" step="any" inputmode="decimal" placeholder="Enter a number" required>
+      <div class="socket-math-actions">
+        <button class="button" type="submit" data-operation="square">Square</button>
+        <button class="button outline" type="submit" data-operation="cube">Cube</button>
+        <button class="button outline" type="submit" data-operation="sqrt">Square root</button>
+      </div>
+      <p class="socket-math-result" data-socket-result role="status" aria-live="polite">Your server result will appear here.</p>
+    </form>
+  </div>
+</section>
+
 <section class="home-reviews-section" aria-labelledby="home-reviews-title">
   <div class="home-reviews-heading"><div><span class="eyebrow">Built for clear decisions</span><h2 id="home-reviews-title">Useful signals at every step.</h2><p>SmartHire keeps job discovery and hiring progress easy to follow.</p></div><span class="home-review-stamp">HOW IT WORKS</span></div>
   <div class="home-reviews-grid">

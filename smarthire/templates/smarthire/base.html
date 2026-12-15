@@ -58,7 +58,7 @@
     {% endif %}
     {% block content %}{% endblock %}
   </main>
-  <div class="guidance-chat" data-endpoint="{% url 'guidance_chat' %}">
+  <div class="guidance-chat" data-endpoint="{% url 'guidance_chat' %}" data-faq-endpoint="{% url 'socket_faq' %}">
     <button class="chat-launcher" type="button" aria-expanded="false" aria-controls="guidance-chat-panel">
       <span class="chat-launcher-icon" aria-hidden="true">✦</span><span>Chat for guidance</span>
     </button>
@@ -69,22 +69,16 @@
         <button class="chat-close" type="button" aria-label="Close guidance chat">×</button>
       </header>
       <div class="chat-messages" role="log" aria-live="polite" aria-relevant="additions">
-        <p class="chat-bubble chat-assistant">Hi! I can help with job search, applications, CVs, skill matches, or hiring. What do you need?</p>
+        <p class="chat-bubble chat-assistant">Enter a FAQ number from 1 to 4 and I’ll find the answer for you.</p>
       </div>
       <p class="chat-faq-label">Frequently asked questions</p>
       <ol class="chat-faq-list">
         <li>Find jobs</li><li>Apply for a job</li><li>Upload a CV</li><li>Understand the match score</li>
       </ol>
-      <form class="chat-faq-number-form" data-endpoint="{% url 'socket_faq' %}" autocomplete="off">
-        {% csrf_token %}
-        <label class="visually-hidden" for="chat-faq-number">FAQ number, 1 to 4</label>
-        <input id="chat-faq-number" name="number" type="number" min="1" max="4" step="1" inputmode="numeric" placeholder="Enter FAQ number (1–4)" required>
-        <button type="submit">Get answer</button>
-      </form>
       <form class="chat-form" autocomplete="off">
         {% csrf_token %}
         <label class="visually-hidden" for="guidance-chat-input">Message SmartHire Guide</label>
-        <input id="guidance-chat-input" name="message" maxlength="500" placeholder="Ask for guidance…" required>
+        <input id="guidance-chat-input" name="message" maxlength="500" placeholder="Enter FAQ number (1–4)…" required>
         <button type="submit" aria-label="Send message">↑</button>
       </form>
       <p class="chat-disclaimer">Automated guidance; no live human agent. No chat history is saved.</p>
@@ -93,8 +87,7 @@
   <footer><span class="footer-brand">Smart Hire</span><span>Thoughtful hiring starts with a better match. <a href="{% url 'contact' %}">Contact us</a></span></footer>
   <script src="{% static 'smarthire/skill-suggestions.js' %}?v=1" data-suggestions-url="{% url 'skill_suggestions' %}" defer></script>
   <script src="{% static 'smarthire/name-validation.js' %}?v=1" defer></script>
-  <script src="{% static 'smarthire/guidance-chat.js' %}?v=1" defer></script>
+  <script src="{% static 'smarthire/guidance-chat.js' %}?v=2" defer></script>
   <script src="{% static 'smarthire/home-search.js' %}?v=1" defer></script>
-  <script src="{% static 'smarthire/socket-faq.js' %}?v=1" defer></script>
 </body>
 </html>

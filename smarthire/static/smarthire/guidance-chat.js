@@ -20,57 +20,44 @@
   launcher.addEventListener("click", () => openChat(panel.hidden));
   closeButton.addEventListener("click", () => openChat(false));
 
-  const scrollToLatest = () => { log.scrollTop = log.scrollHeight; };
   const addBubble = (text, kind = "assistant") => {
     const bubble = document.createElement("p");
     bubble.className = `chat-bubble chat-${kind}`;
     bubble.textContent = text;
     log.append(bubble);
-    scrollToLatest();
+    log.scrollTop = log.scrollHeight;
     return bubble;
   };
-  const addLinks = (items, className = "chat-actions") => {
-    if (!items?.length) return;
-    const group = document.createElement("div");
-    group.className = className;
-    items.forEach((item) => {
-      const link = document.createElement("a");
-      const target = new URL(item.url, window.location.origin);
-      if (target.origin !== window.location.origin) return;
-      link.href = target.href;
-      link.textContent = item.label;
-      group.append(link);
-    });
-    if (group.childElementCount) log.append(group);
-    scrollToLatest();
-  };
 
-  const sendMessage = async (message) => {
-    const text = message.trim();
-    if (!text || sendButton.disabled) return;
-    addBubble(text, "user");
+  const sendNumber = async (value) => {
+    const number = value.trim();
+    if (sendButton.disabled || !number) return;
+    addBubble(number, "user");
     input.value = "";
     sendButton.disabled = true;
-    const loading = addBubble("Thinking…", "loading");
+
+    if (!/^[1-4]$/.test(number)) {
+      addBubble("Please enter one of the FAQ numbers: 1, 2, 3, or 4.");
+      sendButton.disabled = false;
+      input.focus();
+      return;
+    }
+
+    const loading = addBubble("Finding your answer…", "loading");
     try {
-      const response = await fetch(root.dataset.endpoint, {
+      const response = await fetch(root.dataset.faqEndpoint, {
         method: "POST",
         credentials: "same-origin",
         headers: { "Content-Type": "application/json", "X-CSRFToken": csrf },
-        body: JSON.stringify({ message: text }),
+        body: JSON.stringify({ number }),
       });
       const data = await response.json();
       loading.remove();
-      if (!response.ok) throw new Error(data.error || "I couldn’t send that. Please try again.");
-      addBubble(data.reply);
-      addLinks(data.jobs?.map((job) => ({
-        label: `${job.title} · ${job.match}% match`,
-        url: job.url,
-      })), "chat-job-list");
-      addLinks(data.actions);
+      if (!response.ok) throw new Error(data.error || "Your answer is temporarily unavailable. Please try again.");
+      addBubble(data.answer);
     } catch (error) {
       loading.remove();
-      addBubble(error.message || "I’m having trouble connecting. Please try again or contact SmartHire.");
+      addBubble(error.message || "Your answer is temporarily unavailable. Please try again.");
     } finally {
       sendButton.disabled = false;
       input.focus();
@@ -79,10 +66,7 @@
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    sendMessage(input.value);
-  });
-  root.querySelectorAll("[data-chat-prompt]").forEach((button) => {
-    button.addEventListener("click", () => sendMessage(button.dataset.chatPrompt));
+    sendNumber(input.value);
   });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !panel.hidden) openChat(false);

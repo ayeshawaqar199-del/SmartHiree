@@ -25,13 +25,13 @@ public final class Client {
                 System.out.print("Enter FAQ number (1-4), or 0 to exit: ");
                 if (!scanner.hasNextLine()) break;
                 String number = scanner.nextLine().trim();
-                if (number.equals("0")) break;
                 writer.write(number);
                 writer.newLine();
                 writer.flush();
                 String answer = reader.readLine();
                 if (answer == null) break;
                 System.out.println("Server: " + answer);
+                if (number.equals("0")) break;
             }
         } catch (IOException error) {
             System.err.println("Could not connect to the Java FAQ server on port " + port + ". Start run-server.bat first.");

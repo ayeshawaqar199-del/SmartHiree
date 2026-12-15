@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{% static 'smarthire/style.css' %}?v=homepage-search-1">
+  <link rel="stylesheet" href="{% static 'smarthire/style.css' %}?v=chat-faq-1">
 </head>
 <body>
   <nav class="nav site-header" aria-label="Main navigation">
@@ -71,10 +71,12 @@
       <div class="chat-messages" role="log" aria-live="polite" aria-relevant="additions">
         <p class="chat-bubble chat-assistant">Hi! I can help with job search, applications, CVs, skill matches, or hiring. What do you need?</p>
       </div>
-      <div class="chat-quick-prompts" aria-label="Suggested questions">
-        <button type="button" data-chat-prompt="How do I improve my profile?">Improve my profile</button>
-        <button type="button" data-chat-prompt="How do I apply for a job?">How to apply</button>
-        <button type="button" data-chat-prompt="Show job matches">Job matches</button>
+      <p class="chat-faq-label">Frequently asked questions</p>
+      <div class="chat-quick-prompts" aria-label="Frequently asked questions">
+        <button type="button" data-chat-prompt="How do I find jobs?">How do I find jobs?</button>
+        <button type="button" data-chat-prompt="How do I apply for a job?">How do I apply?</button>
+        <button type="button" data-chat-prompt="How do I upload my CV?">How do I upload my CV?</button>
+        <button type="button" data-chat-prompt="How does the match score work?">How does match scoring work?</button>
       </div>
       <form class="chat-form" autocomplete="off">
         {% csrf_token %}

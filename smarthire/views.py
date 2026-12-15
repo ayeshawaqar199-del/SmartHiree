@@ -178,7 +178,10 @@ def guidance_chat(request):
     actions = []
     jobs = []
 
-    if any(word in words for word in ("resume", "cv", "curriculum", "upload")):
+    if any(word in words for word in ("score", "scoring", "calculated", "calculate")):
+        reply = "The match score combines required and preferred skill overlap, experience, education, and job-text relevance. It is an explainable guide, not an automated hiring decision. Add accurate skills, experience, education, and CV details to make your comparison more useful."
+        actions = [{"label": "Browse open jobs", "url": jobs_url}]
+    elif any(word in words for word in ("resume", "cv", "curriculum", "upload")):
         reply = "Add a PDF or DOCX CV to your candidate profile (up to 5 MB). SmartHire can extract skills and experience details; review them before saving."
         actions = [{"label": "Open my profile", "url": dashboard_url}] if role == "candidate" else [{"label": "Create candidate account", "url": signup_url}]
     elif any(word in words for word in ("skill", "profile", "bio", "education", "experience")):

@@ -241,7 +241,7 @@ def socket_faq(request):
     except ValueError as error:
         return JsonResponse({"error": str(error)}, status=400)
     except (OSError, TimeoutError):
-        return JsonResponse({"error": "The Java FAQ server is offline. Start socketprogramminglab/run-server.bat and try again."}, status=503)
+        return JsonResponse({"error": "FAQ answers are temporarily unavailable. Please try again shortly."}, status=503)
     return JsonResponse({"number": number, "answer": answer})
 
 

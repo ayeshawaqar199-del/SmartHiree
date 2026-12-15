@@ -28,7 +28,7 @@
 
     bubble(number, "user");
     button.disabled = true;
-    const loading = bubble("Getting the answer from the FAQ server…", "loading");
+    const loading = bubble("Finding your answer…", "loading");
     try {
       const response = await fetch(form.dataset.endpoint, {
         method: "POST",
@@ -43,7 +43,7 @@
       input.value = "";
     } catch (error) {
       loading.remove();
-      bubble(error.message || "The FAQ server could not be reached.", "assistant");
+      bubble(error.message || "Your answer is temporarily unavailable. Please try again.", "assistant");
     } finally {
       button.disabled = false;
       input.focus();

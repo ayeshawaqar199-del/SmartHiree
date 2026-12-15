@@ -130,8 +130,7 @@ def job_detail(request, pk):
 def signup(request):
     if request.user.is_authenticated:
         return redirect("dashboard")
-    initial = {"role": request.GET.get("role")} if request.GET.get("role") in ("candidate", "employer") else None
-    form = SignUpForm(request.POST or None, initial=initial)
+    form = SignUpForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
         try:
             with transaction.atomic():
@@ -181,10 +180,10 @@ def guidance_chat(request):
 
     if any(word in words for word in ("resume", "cv", "curriculum", "upload")):
         reply = "Add a PDF or DOCX CV to your candidate profile (up to 5 MB). SmartHire can extract skills and experience details; review them before saving."
-        actions = [{"label": "Open my profile", "url": dashboard_url}] if role == "candidate" else [{"label": "Create candidate account", "url": f"{signup_url}?role=candidate"}]
+        actions = [{"label": "Open my profile", "url": dashboard_url}] if role == "candidate" else [{"label": "Create candidate account", "url": signup_url}]
     elif any(word in words for word in ("skill", "profile", "bio", "education", "experience")):
         reply = "A complete candidate profile helps explain your fit. Add skills, education, experience and a short bio, then explore your recommendations."
-        actions = [{"label": "Open my profile", "url": dashboard_url}] if role == "candidate" else [{"label": "Create candidate account", "url": f"{signup_url}?role=candidate"}]
+        actions = [{"label": "Open my profile", "url": dashboard_url}] if role == "candidate" else [{"label": "Create candidate account", "url": signup_url}]
     elif any(word in words for word in ("match", "recommend", "suggest", "fit")):
         if role == "candidate":
             matches = _recommendations(profile, limit=3)
@@ -198,7 +197,7 @@ def guidance_chat(request):
         actions = [{"label": "Find open jobs", "url": jobs_url}]
     elif any(word in words for word in ("employer", "hire", "hiring", "post a job", "recruit")):
         reply = "Employers can create an employer account, post a role, and review applicants ranked by listed skills from the dashboard."
-        actions = [{"label": "Employer information", "url": reverse("employers")}, {"label": "Create employer account", "url": f"{signup_url}?role=employer"}]
+        actions = [{"label": "Employer information", "url": reverse("employers")}, {"label": "Create employer account", "url": signup_url}]
     elif any(word in words for word in ("report", "scam", "fraud", "suspicious")):
         reply = "If a company or job seems suspicious, send a private report with the company name and details so the SmartHire team can review it."
         actions = [{"label": "Report a company", "url": reverse("reported_companies")}]

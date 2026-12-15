@@ -71,7 +71,7 @@ class SignUpForm(UserCreationForm):
         user.last_name = self.cleaned_data["last_name"].strip()
         if commit:
             user.save()
-            Profile.objects.create(user=user, role=self.cleaned_data["role"])
+            Profile.objects.update_or_create(user=user, defaults={"role": self.cleaned_data["role"]})
         return user
 
 

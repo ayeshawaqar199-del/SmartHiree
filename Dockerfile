@@ -3,8 +3,8 @@ FROM eclipse-temurin:21-jdk
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     DJANGO_DEBUG=false \
-    SMARTHIRE_SQLITE_PATH=/data/db.sqlite3 \
-    DJANGO_MEDIA_ROOT=/data/media \
+    SMARTHIRE_SQLITE_PATH=/tmp/db.sqlite3 \
+    DJANGO_MEDIA_ROOT=/tmp/media \
     PATH="/opt/smarthire-venv/bin:$PATH"
 
 RUN apt-get update \

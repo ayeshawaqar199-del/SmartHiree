@@ -16,7 +16,8 @@ if env_path.exists():
             os.environ.setdefault(key.strip(), value.strip())
 
 SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-development-only-change-before-deployment')
-DEBUG = os.environ.get('DJANGO_DEBUG', 'true').lower() == 'true'
+railway_runtime = bool(os.environ.get('RAILWAY_ENVIRONMENT_ID'))
+DEBUG = os.environ.get('DJANGO_DEBUG', 'true').lower() == 'true' and not railway_runtime
 ALLOWED_HOSTS = [host.strip() for host in os.environ.get('DJANGO_ALLOWED_HOSTS', '127.0.0.1,localhost').split(',') if host.strip()]
 render_hostname = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
 if render_hostname:

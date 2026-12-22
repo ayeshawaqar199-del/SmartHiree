@@ -15,6 +15,12 @@ from .models import Application, CompanyReport, ContactMessage, Job, Notificatio
 from .socket_faq import get_answer_from_java_socket
 
 User = get_user_model()
+FAQ_SOCKET_FALLBACKS = {
+    1: "To find jobs, open Browse jobs and search by title, skill, location, employment type, or salary.",
+    2: "To apply, open a job listing, select Apply, complete the application form, and submit it. Sign in as a candidate first.",
+    3: "Upload a PDF or DOCX CV in your candidate profile or while applying. SmartHire can extract skills and experience for you to review.",
+    4: "The match score compares your skills, experience, education, and CV details with a job. It is guidance to help you review fit, not an automated hiring decision.",
+}
 
 
 def welcome(request):
@@ -247,7 +253,7 @@ def socket_faq(request):
     except ValueError as error:
         return JsonResponse({"error": str(error)}, status=400)
     except (OSError, TimeoutError):
-        return JsonResponse({"error": "FAQ answers are temporarily unavailable. Please try again shortly."}, status=503)
+        answer = FAQ_SOCKET_FALLBACKS[number]
     return JsonResponse({"number": number, "answer": answer})
 
 

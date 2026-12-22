@@ -21,4 +21,4 @@ RUN mkdir -p socketprogramminglab/out \
     && javac -encoding UTF-8 -d socketprogramminglab/out socketprogramminglab/Server.java socketprogramminglab/Client.java \
     && chmod +x railway-start.sh
 
-CMD ["./railway-start.sh"]
+ENTRYPOINT ["./railway-start.sh"]

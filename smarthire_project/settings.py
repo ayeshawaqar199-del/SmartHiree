@@ -77,7 +77,14 @@ smarthire_db = os.environ.get('SMARTHIRE_DB', '').lower()
 database_url = os.environ.get('DATABASE_URL')
 railway_sqlite_fallback = bool(os.environ.get('RAILWAY_ENVIRONMENT_ID')) and not database_url
 
-if database_url and smarthire_db != 'sqlite':
+if railway_runtime:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': os.environ.get('SMARTHIRE_SQLITE_PATH', '/tmp/db.sqlite3'),
+        }
+    }
+elif database_url and smarthire_db != 'sqlite':
     DATABASES = {
         'default': dj_database_url.config(
             conn_max_age=600,

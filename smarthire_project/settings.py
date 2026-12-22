@@ -21,7 +21,14 @@ ALLOWED_HOSTS = [host.strip() for host in os.environ.get('DJANGO_ALLOWED_HOSTS',
 render_hostname = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
 if render_hostname:
     ALLOWED_HOSTS.append(render_hostname)
-CSRF_TRUSTED_ORIGINS = [f'https://{render_hostname}'] if render_hostname else []
+railway_hostname = os.environ.get('RAILWAY_PUBLIC_DOMAIN')
+if railway_hostname:
+    ALLOWED_HOSTS.append(railway_hostname)
+CSRF_TRUSTED_ORIGINS = [origin.strip() for origin in os.environ.get('DJANGO_CSRF_TRUSTED_ORIGINS', '').split(',') if origin.strip()]
+for public_hostname in (render_hostname, railway_hostname):
+    if public_hostname:
+        CSRF_TRUSTED_ORIGINS.append(f'https://{public_hostname}')
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -69,7 +76,7 @@ if os.environ.get('SMARTHIRE_DB', '').lower() == 'sqlite':
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': BASE_DIR / 'db.sqlite3',
+            'NAME': os.environ.get('SMARTHIRE_SQLITE_PATH', BASE_DIR / 'db.sqlite3'),
         }
     }
 elif os.environ.get('DATABASE_URL'):
@@ -111,7 +118,7 @@ USE_TZ = True
 STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 MEDIA_URL = '/media/'
-MEDIA_ROOT = BASE_DIR / 'media'
+MEDIA_ROOT = Path(os.environ.get('DJANGO_MEDIA_ROOT', BASE_DIR / 'media'))
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 LOGIN_URL = '/accounts/login/'

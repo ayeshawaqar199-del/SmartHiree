@@ -2,6 +2,18 @@
 
 SmartHire is a Django recruitment prototype for candidates and employers. It includes account registration and sign-in, searchable job listings, employer job posting, candidate applications, resume uploads, application status updates, and a transparent skills-overlap score.
 
+## Deploy on Railway
+
+The root `Dockerfile` installs Python and Java, and `railway-start.sh` starts the FAQ socket server and Django web app together. Railway uses the root Dockerfile automatically.
+
+1. Create a Railway project from the `ayeshawaqar199-del/SmartHiree` GitHub repository, branch `main`.
+2. In SmartHire Variables, set `DJANGO_SECRET_KEY` to a long random secret. The Docker image defaults to production mode with SQLite and the database and CV files under `/data`.
+3. In SmartHire Settings → Networking, generate a public domain. Railway supplies that host to Django for allowed-host and CSRF checks.
+4. Add a volume to the SmartHire service with mount path `/data` so the SQLite database and uploaded CVs persist through redeploys.
+5. Redeploy the SmartHire service. The startup script runs migrations and collects static files before starting the web server.
+
+The Java FAQ socket is internal to the same service on port `5000`; Django forwards FAQ numbers to it over localhost. Only the website's HTTP port needs a public domain.
+
 ## Run locally with WampServer
 
 1. Start WampServer and make sure its MySQL service is running. The default connection is `127.0.0.1:3306`, user `root`, blank password. If you use WampServer's MariaDB service instead, set `DB_PORT=3307` in `.env`.

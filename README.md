@@ -7,9 +7,9 @@ SmartHire is a Django recruitment prototype for candidates and employers. It inc
 The root `Dockerfile` installs Python and Java, and `railway-start.sh` starts the FAQ socket server and Django web app together. Railway uses the root Dockerfile automatically.
 
 1. Create a Railway project from the `ayeshawaqar199-del/SmartHiree` GitHub repository, branch `main`.
-2. In SmartHire Variables, set `DJANGO_SECRET_KEY` to a long random secret. The Docker image defaults to production mode with SQLite and the database and CV files under `/data`.
+2. In SmartHire Variables, set `DJANGO_SECRET_KEY` to a long random secret and add a reference named `DATABASE_URL` to the database service's `DATABASE_URL`. If you don't connect a database service, the app falls back to SQLite under `/data`.
 3. In SmartHire Settings → Networking, generate a public domain. Railway supplies that host to Django for allowed-host and CSRF checks.
-4. Add a volume to the SmartHire service with mount path `/data` so the SQLite database and uploaded CVs persist through redeploys.
+4. Add a volume to the SmartHire service with mount path `/data` so uploaded CVs persist through redeploys. The PostgreSQL service has its own persistent database volume.
 5. Redeploy the SmartHire service. The startup script runs migrations and collects static files before starting the web server.
 
 The Java FAQ socket is internal to the same service on port `5000`; Django forwards FAQ numbers to it over localhost. Only the website's HTTP port needs a public domain.

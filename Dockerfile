@@ -3,7 +3,6 @@ FROM eclipse-temurin:21-jdk
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     DJANGO_DEBUG=false \
-    SMARTHIRE_DB=sqlite \
     SMARTHIRE_SQLITE_PATH=/data/db.sqlite3 \
     DJANGO_MEDIA_ROOT=/data/media \
     PATH="/opt/smarthire-venv/bin:$PATH"

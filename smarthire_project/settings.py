@@ -72,19 +72,23 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'smarthire_project.wsgi.application'
 
-if os.environ.get('SMARTHIRE_DB', '').lower() == 'sqlite':
-    DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': os.environ.get('SMARTHIRE_SQLITE_PATH', BASE_DIR / 'db.sqlite3'),
-        }
-    }
-elif os.environ.get('DATABASE_URL'):
+smarthire_db = os.environ.get('SMARTHIRE_DB', '').lower()
+database_url = os.environ.get('DATABASE_URL')
+railway_sqlite_fallback = bool(os.environ.get('RAILWAY_ENVIRONMENT_ID')) and not database_url
+
+if database_url and smarthire_db != 'sqlite':
     DATABASES = {
         'default': dj_database_url.config(
             conn_max_age=600,
             ssl_require=os.environ.get('DATABASE_SSL_REQUIRE', 'true').lower() == 'true',
         )
+    }
+elif smarthire_db == 'sqlite' or railway_sqlite_fallback:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': os.environ.get('SMARTHIRE_SQLITE_PATH', BASE_DIR / 'db.sqlite3'),
+        }
     }
 else:
     DATABASES = {

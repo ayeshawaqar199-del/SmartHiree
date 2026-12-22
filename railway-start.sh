@@ -14,7 +14,7 @@ stop_services() {
 }
 trap stop_services EXIT INT TERM
 
-mkdir -p "$(dirname "$SMARTHIRE_SQLITE_PATH")" "$DJANGO_MEDIA_ROOT"
+mkdir -p "$(dirname "$SMARTHIRE_SQLITE_PATH")" "$DJANGO_MEDIA_ROOT" staticfiles
 python manage.py migrate --noinput
 python manage.py collectstatic --noinput
 gunicorn smarthire_project.wsgi:application --bind "0.0.0.0:${PORT:-8000}" &

@@ -3,7 +3,7 @@ import json
 from django.contrib import messages
 from django.contrib.auth import get_user_model, login
 from django.contrib.auth.decorators import login_required
-from django.db import IntegrityError, transaction
+from django.db import DatabaseError, IntegrityError, transaction
 from django.db.models import Q
 from django.http import FileResponse, HttpResponseForbidden, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -18,11 +18,17 @@ User = get_user_model()
 
 
 def welcome(request):
-    jobs = Job.objects.filter(is_active=True).select_related("employer").order_by("-created_at")[:8]
+    try:
+        jobs = Job.objects.filter(is_active=True).select_related("employer").order_by("-created_at")[:8]
+        active_job_count = Job.objects.filter(is_active=True).count()
+        employer_count = Profile.objects.filter(role="employer").count()
+    except DatabaseError:
+        # Keep the public landing page available while a deployment database is unavailable.
+        jobs, active_job_count, employer_count = [], 0, 0
     return render(request, "smarthire/welcome.html", {
         "jobs": jobs,
-        "active_job_count": Job.objects.filter(is_active=True).count(),
-        "employer_count": Profile.objects.filter(role="employer").count(),
+        "active_job_count": active_job_count,
+        "employer_count": employer_count,
     })
 
 
